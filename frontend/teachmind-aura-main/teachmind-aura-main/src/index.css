@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 239 84% 67%;
+
+    --radius: 0.75rem;
+
+    /* Custom TeachMind tokens */
+    --lavender: 239 84% 67%;
+    --lavender-light: 239 84% 93%;
+    --sage: 160 84% 39%;
+    --sage-light: 152 81% 90%;
+    --sky: 199 89% 48%;
+    --sky-light: 199 89% 93%;
+    --amber: 38 92% 50%;
+    --amber-light: 38 92% 93%;
+    --rose: 346 77% 50%;
+    --rose-light: 346 77% 93%;
+
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 214 32% 91% / 0.5;
+    --glass-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.08);
+
+    --sidebar-background: 0 0% 100% / 0.8;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 239 84% 67%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 239 84% 93%;
+    --sidebar-accent-foreground: 239 84% 40%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 239 84% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsla(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsla(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-subtle {
+    background: hsla(0, 0%, 100%, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid hsla(var(--glass-border));
+  }
+
+  .soft-shadow {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  }
+
+  .soft-shadow-md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .soft-shadow-lg {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  }
+
+  .font-code {
+    font-family: 'Fira Code', monospace;
+  }
+
+  .gradient-lavender {
+    background: linear-gradient(135deg, hsl(239, 84%, 67%), hsl(259, 84%, 72%));
+  }
+
+  .gradient-sage {
+    background: linear-gradient(135deg, hsl(160, 84%, 39%), hsl(152, 81%, 50%));
+  }
+
+  .gradient-sky {
+    background: linear-gradient(135deg, hsl(199, 89%, 48%), hsl(210, 89%, 60%));
+  }
+
+  .text-gradient-lavender {
+    background: linear-gradient(135deg, hsl(239, 84%, 67%), hsl(259, 84%, 72%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Pulse animation for AI assistant */
+@keyframes soft-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsla(239, 84%, 67%, 0.3); }
+  50% { box-shadow: 0 0 0 8px hsla(239, 84%, 67%, 0); }
+}
+
+.pulse-lavender {
+  animation: soft-pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Scrollbar styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}

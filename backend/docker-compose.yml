@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # Main FastAPI Application
+  api:
+    build: .
+    container_name: techmind-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./techmind.db
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./techmind.db:/app/techmind.db
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    networks:
+      - techmind-network
+
+  # Ollama for local AI
+  ollama:
+    image: ollama/ollama:latest
+    container_name: techmind-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - techmind-network
+  # Optional: PostgreSQL (for production)
+  # Uncomment if you want to use PostgreSQL instead of SQLite
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: techmind-db
+  #   environment:
+  #     POSTGRES_DB: techmind
+  #     POSTGRES_USER: techmind
+  #     POSTGRES_PASSWORD: changeme
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - techmind-network
+
+volumes:
+  ollama-data:
+    # postgres-data:
+
+networks:
+  techmind-network:
+    driver: bridge
